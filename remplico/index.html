@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remplico arrive. Devenez testeur.</title>
+<meta name="description" content="Un raccourci, et le formulaire se remplit à partir de ce qui est à l'écran. Pour Windows.">
+<link rel="icon" href="logo.png">
+<style>
+:root{--ink:#16161a;--muted:#5d6068;--line:#e6e6ea;--accent:#f07a1a;--accent-2:#d9650a;--bg:#fff;--surface:#faf7f3}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+main{max-width:640px;margin:0 auto;padding:48px 20px 64px}
+header{display:flex;align-items:center;gap:14px;margin-bottom:28px}
+header img{width:56px;height:56px;border-radius:14px}
+header span{font-weight:700;font-size:1.25rem}
+h1{font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15;margin:0 0 12px}
+.sous{font-size:1.15rem;color:var(--muted);margin:0 0 28px}
+ul{padding:0;margin:0 0 32px;list-style:none}
+li{padding:10px 0 10px 30px;border-bottom:1px solid var(--line);position:relative}
+li::before{content:"";position:absolute;left:4px;top:18px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+form{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+label{display:block;font-weight:600;margin:0 0 6px}
+input,select{width:100%;font:inherit;padding:11px 12px;border:1px solid #cfd0d6;border-radius:10px;background:#fff;margin-bottom:16px}
+input:focus,select:focus{outline:2px solid var(--accent);border-color:var(--accent)}
+button{font:inherit;font-weight:700;color:#fff;background:var(--accent);border:0;border-radius:10px;padding:12px 22px;cursor:pointer}
+button:hover{background:var(--accent-2)}
+.merci{display:none;font-weight:600}
+.offre{margin:24px 0 8px}
+.mention{font-size:.9rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+<header><img src="logo.png" alt="Logo Remplico"><span>Remplico</span></header>
+<h1>Remplico arrive. Devenez testeur.</h1>
+<p class="sous">Un raccourci, et le formulaire se remplit à partir de ce qui est à l'écran. Pour Windows.</p>
+<ul>
+<li>Remplit un formulaire depuis un mail, un PDF ou une page, sans rien recopier.</li>
+<li>Colle la bonne valeur au curseur : numéro, adresse, IBAN, référence.</li>
+<li>Tout reste sur votre PC : rien n'est envoyé.</li>
+</ul>
+<form id="inscription" action="https://docs.google.com/forms/d/e/1FAIpQLSdFdz_891xaRdea7tGrUK99ys8TO7ruUTAERdgAlLGPN9l6AA/formResponse" method="POST" target="envoi">
+<label for="mail">Adresse mail</label>
+<input id="mail" name="entry.1827230151" type="email" required autocomplete="email">
+<label for="metier">Votre métier</label>
+<select id="metier" name="entry.496820958">
+<option>secrétariat</option><option>comptabilité</option><option>commercial et ADV</option><option>RH</option><option>immobilier</option><option>logistique</option><option>juridique</option><option>administration</option><option>indépendant</option><option>autre</option>
+</select>
+<button type="submit">Je veux tester</button>
+<p class="merci" id="merci">Merci, c'est noté : vous serez prévenu quand la version de test est prête.</p>
+</form>
+<iframe name="envoi" title="envoi" style="display:none"></iframe>
+<p class="offre">Gratuit pour les testeurs. Ensuite, une version gratuite reste disponible ; l'abonnement est résiliable en un clic et remboursé sous 30 jours si ça ne vous plaît pas.</p>
+<p class="mention">Votre adresse sert seulement à vous prévenir quand la version de test est prête. Elle n'est ni vendue ni partagée, et vous pouvez demander sa suppression à tout moment en répondant au mail.</p>
+</main>
+<script>
+document.getElementById('inscription').addEventListener('submit',function(){
+  var f=this;setTimeout(function(){f.querySelectorAll('label,input,select,button').forEach(function(e){e.style.display='none'});document.getElementById('merci').style.display='block'},400);
+});
+</script>
+</body>
+</html>
