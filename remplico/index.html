@@ -53,11 +53,14 @@ button:hover{background:var(--accent-2)}
 <iframe name="envoi" title="envoi" style="display:none"></iframe>
 <p class="offre">Gratuit pour les testeurs. Ensuite, une version gratuite reste disponible ; l'abonnement est résiliable en un clic et remboursé sous 30 jours si ça ne vous plaît pas.</p>
 <p class="mention">Votre adresse sert seulement à vous prévenir quand la version de test est prête. Elle n'est ni vendue ni partagée, et vous pouvez demander sa suppression à tout moment en répondant au mail.</p>
+<p class="mention">Mesure d'audience : nombre de visites et d'inscriptions par métier, par GoatCounter, sans cookie et sans donnée personnelle (ni adresse IP, ni adresse mail).</p>
 </main>
 <script>
 document.getElementById('inscription').addEventListener('submit',function(){
-  var f=this;setTimeout(function(){f.querySelectorAll('label,input,select,button').forEach(function(e){e.style.display='none'});document.getElementById('merci').style.display='block'},400);
+  var f=this;try{if(window.goatcounter&&window.goatcounter.count)window.goatcounter.count({path:'inscription-'+document.getElementById('metier').value,title:'Inscription testeur',event:true})}catch(e){}
+  setTimeout(function(){f.querySelectorAll('label,input,select,button').forEach(function(e){e.style.display='none'});document.getElementById('merci').style.display='block'},400);
 });
 </script>
+<script data-goatcounter="https://metrezo.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
