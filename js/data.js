@@ -14,7 +14,7 @@ const DATA = {
 
   /* --- Statistiques (À propos) --- */
   stats: [
-    { value: 13, plus: true,  label: { fr: "Projets réalisés", en: "Projects built" } },
+    { value: 16, plus: true,  label: { fr: "Projets réalisés", en: "Projects built" } },
     { value: 5,  plus: false, label: { fr: "Stages en entreprise", en: "Company internships" } },
     { value: 3,  plus: true,  label: { fr: "Certifications", en: "Certifications" } },
     { value: 2021, raw: true, label: { fr: "Premier stage", en: "First internship" } }
@@ -71,6 +71,39 @@ const DATA = {
       tech: ["Next.js", "React", "TypeScript", "Supabase", "Stripe"],
       competences: ["dev", "data", "projet", "equipe"],
       demo: "https://www.spoffee.com/", image: "assets/images/project-spoffee.jpg"
+    },
+    /* VITRINES-PROJETS (tour complet du 10/12/2026) : Remplico, La Planque, Success Story.
+       Visuels attendus : assets/images/project-remplico.jpg, project-la-planque.jpg, project-success-story.jpg
+       (sans visuel, la carte affiche son titre). */
+    {
+      id: "remplico", year: "2026", featured: true,
+      role: { fr: "Produit personnel - Antoine Barthélémy EI", en: "Own product - Antoine Barthélémy EI" },
+      title: "Remplico",
+      tagline: { fr: "Un raccourci, et le formulaire se remplit à partir de ce qui est à l'écran.", en: "One shortcut, and the form fills itself from what's on screen." },
+      desc: { fr: "Application Windows qui lit un document ou une page et remplit les champs d'un formulaire, dans le navigateur comme dans un logiciel. En phase de tests : version 0.2.34 publiée en décembre 2026, aucune valeur fausse sur 57 scénarios réels dans 8 métiers.", en: "A Windows app that reads a document or a page and fills in the fields of a form, in the browser or in desktop software. Currently in testing: version 0.2.34 released in December 2026, zero wrong values across 57 real-world scenarios in 8 business domains (HR, accounting, legal, healthcare and more)." },
+      tech: ["C#", ".NET", "Windows", "Automated testing"],
+      competences: ["dev", "optim", "projet"],
+      demo: "https://antoinebarthelemy.dev/remplico/", image: "assets/images/project-remplico.jpg"
+    },
+    {
+      id: "la-planque", year: "2026", featured: false,
+      role: { fr: "Média personnel - Antoine Barthélémy EI", en: "Own media - Antoine Barthélémy EI" },
+      title: "La Planque",
+      tagline: { fr: "L'actualité et les secrets de GTA 6, chaque jour, sur 3 plateformes.", en: "Daily GTA 6 news and secrets, on 3 platforms." },
+      desc: { fr: "Chaîne francophone sur GTA 6 : un short par jour sur YouTube, TikTok et Instagram, et une vidéo longue chaque semaine. Toute la chaîne de production est construite et en grande partie automatisée : sujet, script, voix, montage, sous-titres, programmation. Au 10/12/2026 : 101 abonnés YouTube et 92 100 vues YouTube sur 28 jours. Page de création de plaques en 3D pour la communauté.", en: "A French-language channel about GTA 6: one short a day on YouTube, TikTok and Instagram, plus a weekly long-form video. I built the whole production pipeline, largely automated: topic research, script, voice, editing, captions and scheduling. As of Dec 10, 2026: 101 YouTube subscribers and 92,100 YouTube views over 28 days. Also a 3D licence-plate designer page for the community." },
+      tech: ["Video production", "Automation", "Analytics", "three.js"],
+      competences: ["dev", "projet", "data"],
+      demo: "https://www.youtube.com/@laplanquegta", image: "assets/images/project-la-planque.jpg"
+    },
+    {
+      id: "success-story", year: "2026", featured: false,
+      role: { fr: "Média personnel", en: "Own media" },
+      title: "Success Story",
+      tagline: { fr: "Des professionnels racontent comment ils ont construit leur parcours.", en: "Professionals tell how they built their careers." },
+      desc: { fr: "Série d'interviews sur YouTube (en français) : entrepreneurs, artisans et professionnels racontent leur parcours, pour les jeunes qui cherchent leur voie. Je trouve les invités, mène les interviews, monte et publie (vidéos longues et shorts). En pause pendant mon stage, reprise au printemps 2027.", en: "A YouTube interview series (in French) where entrepreneurs, craftspeople and professionals tell how they built their careers, for young people looking for their path. I find the guests, run the interviews, and handle editing and publishing (long-form videos and shorts). On pause during my internship, back in spring 2027." },
+      tech: ["Interviewing", "Video editing", "Content strategy"],
+      competences: ["projet", "equipe"],
+      demo: "https://www.youtube.com/@antoinebarthelemy9624", image: "assets/images/project-success-story.jpg"
     },
     {
       id: "creation-entreprise", year: "2026", featured: false,
@@ -244,7 +277,7 @@ const DATA = {
 
   /* --- Certifications --- */
   certifications: [
-    { name: { fr: "IELTS (Anglais)", en: "IELTS (English)" }, org: "IELTS Official", year: { fr: "2024 · valide jusqu'en 2026", en: "2024 · valid until 2026" }, file: "assets/documents/certificate-ielts.pdf" },
+    { name: { fr: "IELTS (Anglais)", en: "IELTS (English)" }, org: "IELTS Official", year: { fr: "Septembre 2024", en: "September 2024" }, file: "assets/documents/certificate-ielts.pdf" },
     { name: { fr: "Bootcamp Développement Web", en: "Web Development Bootcamp" }, org: "Le Wagon", year: { fr: "2024", en: "2024" }, file: "assets/documents/certificate-le-wagon.pdf" },
     { name: { fr: "Permis B", en: "Driving licence (B)" }, org: "Auto-école Abel", year: { fr: "2023", en: "2023" } }
   ],
