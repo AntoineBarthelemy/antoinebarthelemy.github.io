@@ -8,7 +8,8 @@
   const PI2 = Math.PI * 2;
 
   /* ---------- État langue ---------- */
-  let lang = localStorage.getItem("ab-lang") || "fr";
+  /* Anglais seule langue (règle d'Antoine du 07/12/2026) : le dictionnaire FR reste dans i18n.js mais n'est plus utilisé. */
+  let lang = "en";
   const t = (key) => (I18N[lang] && I18N[lang][key]) || key;
   const tx = (val) => (val && typeof val === "object") ? (val[lang] || val.fr) : val;
 
@@ -1353,7 +1354,8 @@
      ========================================================= */
   document.addEventListener("DOMContentLoaded", () => {
     renderAll();
-    document.getElementById("langToggle").addEventListener("click", () => setLang(lang === "fr" ? "en" : "fr"));
+    const langToggle = document.getElementById("langToggle");
+    if (langToggle) langToggle.addEventListener("click", () => setLang(lang === "fr" ? "en" : "fr"));
     document.getElementById("filterReset").addEventListener("click", clearFilter);
     initCursor();
     initHeroCanvas();

@@ -15,7 +15,7 @@ const DATA = {
   /* --- Statistiques (À propos) --- */
   stats: [
     { value: 13, plus: true,  label: { fr: "Projets réalisés", en: "Projects built" } },
-    { value: 4,  plus: false, label: { fr: "Stages en entreprise", en: "Company internships" } },
+    { value: 5,  plus: false, label: { fr: "Stages en entreprise", en: "Company internships" } },
     { value: 3,  plus: true,  label: { fr: "Certifications", en: "Certifications" } },
     { value: 2021, raw: true, label: { fr: "Premier stage", en: "First internship" } }
   ],
@@ -78,7 +78,7 @@ const DATA = {
       title: { fr: "Création d'entreprise", en: "Company-creation study" },
       tagline: { fr: "Concevoir une plateforme de mise en relation investisseurs / porteurs de projet.", en: "Designing a platform connecting investors with project creators." },
       desc: { fr: "Étude complète de création d'entreprise : recherche de l'idée, sélection du projet, analyse des avantages et des risques, et modèle économique d'une plateforme d'investissement reliant investisseurs et porteurs de projet. Une démarche d'analyse produit et de cadrage du besoin.", en: "A full company-creation study: idea generation, project selection, risk/benefit analysis and the business model of an investment platform connecting investors with project owners. A product-analysis and needs-framing approach." },
-      tech: ["Étude de marché", "Business model", "Analyse produit"],
+      tech: ["Market research", "Business model", "Product analysis"],
       competences: ["projet"],
       image: "assets/images/project-creation-entreprise.jpg",
       docs: [{ label: { fr: "Étude complète", en: "Full study" }, file: "assets/documents/doc-creation-entreprise.pdf" }]
@@ -89,7 +89,7 @@ const DATA = {
       title: "Ge'Event",
       tagline: { fr: "Concevoir une application de gestion d'événements en méthodologie SCRUM.", en: "Designing an event-management app with the SCRUM methodology." },
       desc: { fr: "Projet de Management des SI mené à cinq en SCRUM : rédaction du cahier des charges, diagramme de cas d'utilisation, charte graphique et maquette Figma, puis développement par sprints. Contribution au cadrage fonctionnel et au suivi agile.", en: "An IS-management project carried out by a team of five using SCRUM: specifications, use-case diagram, graphic charter and Figma mockup, then sprint-based development. Contributed to functional framing and agile follow-up." },
-      tech: ["SCRUM", "UML", "Figma", "Cahier des charges"],
+      tech: ["SCRUM", "UML", "Figma", "Specifications"],
       competences: ["projet", "equipe", "dev"],
       image: "assets/images/project-geevent.jpg",
       docs: [
@@ -103,7 +103,7 @@ const DATA = {
       title: { fr: "Conception de bases de données", en: "Database design" },
       tagline: { fr: "Modéliser et exploiter des bases de données, du MCD aux requêtes SQL.", en: "Modeling and querying databases, from the conceptual model to SQL." },
       desc: { fr: "Deux projets de bases de données : conception complète (analyse, modèle entité-association, modèle relationnel, création et alimentation des tables) pour la gestion d'un club de voile, puis exploitation et analyse statistique d'une base de données de supermarché.", en: "Two database projects: full design (analysis, entity-relationship model, relational model, table creation and population) for a sailing-club management system, then querying and statistical analysis of a supermarket database." },
-      tech: ["MySQL", "SQL", "MCD / MLD", "Statistiques"],
+      tech: ["MySQL", "SQL", "Conceptual / logical models", "Statistics"],
       competences: ["data", "optim"],
       image: "assets/images/project-bases-de-donnees.jpg",
       docs: [
@@ -117,7 +117,7 @@ const DATA = {
       title: { fr: "Théorie des graphes", en: "Graph theory" },
       tagline: { fr: "Résoudre un problème de planning par la coloration de graphes.", en: "Solving a scheduling problem with graph coloring." },
       desc: { fr: "Application de la théorie des graphes à un problème concret de planification : construction du graphe adjoint, algorithme de Welsh-Powell, coloration et déduction d'un planning optimal de passage devant les jurys.", en: "Applying graph theory to a real scheduling problem: building the line graph, the Welsh-Powell algorithm, coloring and deriving an optimal jury-scheduling plan." },
-      tech: ["Théorie des graphes", "Welsh-Powell", "Algorithmique"],
+      tech: ["Graph theory", "Welsh-Powell", "Algorithms"],
       competences: ["optim"],
       image: "assets/images/project-graphes.jpg",
       docs: [{ label: { fr: "Rapport", en: "Report" }, file: "assets/documents/doc-graphes.pdf" }]
@@ -128,7 +128,7 @@ const DATA = {
       title: { fr: "Travail en équipe", en: "Teamwork" },
       tagline: { fr: "Organiser, planifier et capitaliser le travail d'une équipe projet.", en: "Organizing, planning and capitalizing a project team's work." },
       desc: { fr: "Analyse réflexive de l'organisation d'une équipe sur le projet CultureJam (réseau social culturel inspiré de BeReal) : répartition des tâches, planning prévisionnel vs réalisé, points forts et points faibles, et capitalisation d'expérience.", en: "A reflective analysis of a team's organization on the CultureJam project (a culture-focused social network inspired by BeReal): task allocation, planned vs actual schedule, strengths and weaknesses, and lessons learned." },
-      tech: ["Méthodologie agile", "Planning", "Rétrospective"],
+      tech: ["Agile methodology", "Planning", "Retrospective"],
       competences: ["equipe", "projet"],
       image: "assets/images/project-travail-equipe.jpg",
       docs: [{ label: { fr: "Rapport", en: "Report" }, file: "assets/documents/doc-travail-equipe.pdf" }]
@@ -159,7 +159,7 @@ const DATA = {
       title: { fr: "Poste de développement", en: "Developer workstation" },
       tagline: { fr: "Comparer, choisir et installer un système d'exploitation pour le développement.", en: "Comparing, choosing and installing an OS for development." },
       desc: { fr: "Analyse comparative des systèmes d'exploitation du marché, choix argumenté, puis installation et configuration complète d'un poste de développement, avec schéma de l'architecture logicielle.", en: "Comparative analysis of available operating systems, a reasoned choice, then full installation and configuration of a developer workstation, with a software-architecture diagram." },
-      tech: ["Linux", "Windows", "Virtualisation"],
+      tech: ["Linux", "Windows", "Virtualization"],
       competences: ["sys"],
       image: "assets/images/project-poste-dev.jpg",
       docs: [{ label: { fr: "Rapport", en: "Report" }, file: "assets/documents/doc-poste-dev.pdf" }]
@@ -180,7 +180,7 @@ const DATA = {
       title: "ZCasino",
       tagline: { fr: "Le jeu de la roulette en Python.", en: "The roulette game in Python." },
       desc: { fr: "Reproduction du jeu de la roulette en console (POO, exceptions, boucles, modularité), inspirée du livre de Vincent Le Goff.", en: "A console reproduction of roulette (OOP, exceptions, loops, modularity), inspired by Vincent Le Goff's book." },
-      tech: ["Python", "POO"],
+      tech: ["Python", "OOP"],
       competences: ["optim", "dev"],
       github: "https://github.com/AntoineBarthelemy/Python-ZCasino", image: "assets/images/project-zcasino.jpg"
     },
@@ -190,7 +190,7 @@ const DATA = {
       title: { fr: "Application météo", en: "Weather app" },
       tagline: { fr: "Consulter la météo de n'importe quelle ville du monde.", en: "Check the weather of any city in the world." },
       desc: { fr: "Petite application web réalisée lors de la dernière semaine de mon stage chez HK-Tech, reliée à l'API OpenWeatherMap. L'utilisateur saisit le nom d'une ville et obtient en retour sa météo : température, humidité et ensoleillement. Une mise en pratique concrète des bases acquises pendant le stage.", en: "A small web app built during the final week of my HK-Tech internship, connected to the OpenWeatherMap API. The user enters a city name and gets its weather in return: temperature, humidity and sunshine. A hands-on application of the fundamentals learned during the internship." },
-      tech: ["HTML5", "CSS3", "JavaScript", "API OpenWeatherMap"],
+      tech: ["HTML5", "CSS3", "JavaScript", "OpenWeatherMap API"],
       competences: ["dev"],
       image: "assets/images/project-meteo.jpg"
     }
@@ -200,6 +200,15 @@ const DATA = {
      rapport attendu = assets/documents/report-<entreprise>.pdf
      lat/lng = coordonnées de la ville (pour le globe) --- */
   stages: [
+    /* VITRINES-STAGE : bloc ArianeGroup. Pour tout retirer, supprimer ce bloc
+       et remettre stats « Company internships » à 4. */
+    {
+      period: { fr: "Janv. – Avr. 2027", en: "Jan – Apr 2027" },
+      title: { fr: "Analyste Développeur d'Outils Bureautiques RH", en: "HR Office Tools Analyst Developer (Analyste Développeur d'Outils Bureautiques RH)" },
+      org: { fr: "ArianeGroup, Vert-le-Petit", en: "ArianeGroup, Vert-le-Petit, France" },
+      desc: { fr: "Stage de fin de BUT Informatique (14 semaines).", en: "Final internship of my Bachelor's degree in Computer Science (BUT), 14 weeks." },
+      city: "Vert-le-Petit", lat: 48.5517, lng: 2.3653
+    },
     {
       period: { fr: "Avr. – Juin 2026", en: "Apr – Jun 2026" },
       title: { fr: "Software Programmer", en: "Software Programmer" },
