@@ -14,7 +14,7 @@ const I18N = {
     "nav.contact": "Contact",
 
     "hero.status": "Stage d'Analyste Développeur chez ArianeGroup, de janvier à avril 2027",
-    "hero.role": "Analyste fonctionnel & Produit",
+    "hero.role": "Computer Science student | IT architecture, networks & project leadership",
     "hero.tagline": "Je traduis les besoins métier en solutions logicielles claires, optimisées et utiles.",
     "hero.cta_projects": "Voir les projets",
     "hero.cta_contact": "Me contacter",
@@ -85,7 +85,7 @@ const I18N = {
     "nav.contact": "Contact",
 
     "hero.status": "Analyst Developer Intern at ArianeGroup, January to April 2027",
-    "hero.role": "Functional & Product Analyst",
+    "hero.role": "Computer Science student | IT architecture, networks & project leadership",
     "hero.tagline": "I turn business needs into clear, optimized and useful software solutions.",
     "hero.cta_projects": "View projects",
     "hero.cta_contact": "Get in touch",
