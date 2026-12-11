@@ -95,9 +95,61 @@ const DATA = {
       competences: ["dev", "projet", "data"],
       demo: "https://www.youtube.com/@laplanquegta", image: "assets/images/project-la-planque.jpg"
     },
+    /* Projets de l'entreprise ajoutés le 11/12/2026 (liste unique des vitrines).
+       Visuels : vraies captures seulement (project-metrezo.png, project-bon-geste-muscu.png). */
+    {
+      id: "plaques-la-planque", year: "2026", featured: false,
+      role: { fr: "Vente de marchandises - Antoine Barthélémy EI", en: "Sale of goods - Antoine Barthélémy EI" },
+      title: { fr: "Plaques La Planque", en: "La Planque licence plates" },
+      tagline: { fr: "Des plaques décoratives personnalisées, créées en 3D en ligne.", en: "Custom decorative licence plates, designed in 3D online." },
+      desc: { fr: "Plaques décoratives personnalisées de style Miami, sous la marque La Planque. Page de création en 3D en ligne, avec vue « au mur » à 360°. Fournisseurs mis en concurrence et devis obtenus sous le coût cible (déc. 2026). Précommandes à partir de janvier 2027.", en: "Custom Miami-style decorative licence plates under the La Planque brand. A live 3D designer page with a 360° \"on the wall\" view. I put suppliers in competition and obtained quotes under the target cost (Dec 2026). Pre-orders open from January 2027." },
+      tech: ["three.js", "E-commerce", "Sourcing", "Supplier quotes"],
+      competences: ["dev", "projet"],
+      demo: "https://antoinebarthelemy.dev/la-planque/", image: "assets/images/project-plaques-la-planque.jpg"
+    },
+    {
+      id: "geo-audits", year: "2026", featured: false,
+      role: { fr: "Conseil et audit - Antoine Barthélémy EI", en: "Consulting & audit - Antoine Barthélémy EI" },
+      title: { fr: "Audits de visibilité IA", en: "AI Search Visibility Audits" },
+      tagline: { fr: "Mesurer comment les assistants d'IA recommandent les restaurants.", en: "Measuring how AI assistants recommend restaurants." },
+      desc: { fr: "Méthode reproductible de mesure de la visibilité des restaurants dans ChatGPT et Claude, avec une base figée pour comparer chaque « après » au « avant ». 124 restaurants de Reims suivis sur 6 mesures (nov.-déc. 2026), méthode étendue à Lille, 5 rapports d'audit remis.", en: "A repeatable method to measure how ChatGPT and Claude recommend restaurants, with a frozen baseline so every \"after\" can be compared to the \"before\". 124 restaurants in Reims tracked across 6 measurement runs (Nov to Dec 2026), method extended to Lille, 5 audit reports delivered." },
+      tech: ["Generative Engine Optimization", "Data analysis", "PowerShell", "Prompt engineering"],
+      competences: ["data", "optim", "projet"],
+      image: "assets/images/project-geo-audits.jpg"
+    },
+    {
+      id: "metrezo", year: "2026", featured: false,
+      role: { fr: "Développement - Antoine Barthélémy EI", en: "Software development - Antoine Barthélémy EI" },
+      title: "Metrezo",
+      tagline: { fr: "« Voir chez moi » : la 3D et la réalité augmentée pour les boutiques de meubles en ligne.", en: "\"View in my room\": 3D and augmented reality for online furniture stores." },
+      desc: { fr: "Un bouton « Voir chez moi » sur la fiche produit : le meuble s'affiche en 3D puis se pose à taille réelle dans la pièce, en réalité augmentée. Démo en ligne depuis novembre 2026, avec deux guides pour les boutiques. Prospection menée moi-même : 58 boutiques contactées (déc. 2026).", en: "A \"View in my room\" button on the product page: the item shows in 3D, then is placed at real scale in your room with augmented reality. Live demo since Nov 2026, along with two guides for store owners. I ran the outreach myself: 58 online stores contacted (Dec 2026)." },
+      tech: ["model-viewer", "WebXR", "three.js", "JavaScript", "B2B sales"],
+      competences: ["dev", "projet"],
+      demo: "https://antoinebarthelemy.dev/catalogue-ra/boutique/", image: "assets/images/project-metrezo.png"
+    },
+    {
+      id: "bon-geste-muscu", year: "2026", featured: false,
+      role: { fr: "Développement - Antoine Barthélémy EI", en: "Software development - Antoine Barthélémy EI" },
+      title: "Bon Geste Muscu",
+      tagline: { fr: "Un écran d'aide au geste sur chaque machine de musculation.", en: "An exercise-guidance screen on every gym machine." },
+      desc: { fr: "Une tablette sur la machine montre le bon mouvement sur un corps 3D animé, muscles sollicités en surbrillance (modèle anatomique de 159 muscles et 234 os, Z-Anatomy, CC BY-SA). Démo pour 3 exercices. 49 salles et coachs contactés, 1 gérant rencontré, 5 vidéos publiées (déc. 2026).", en: "A tablet on the machine shows the right movement on an animated 3D body, with the working muscles highlighted (open anatomy model with 159 muscles and 234 bones, Z-Anatomy, CC BY-SA). Tablet demo for 3 exercises. 49 gyms and coaches contacted, one gym manager met in person, 5 videos published (Dec 2026)." },
+      tech: ["three.js", "3D animation", "Product discovery", "User interviews"],
+      competences: ["dev", "projet"],
+      demo: "https://www.youtube.com/@bongeste.muscu51", image: "assets/images/project-bon-geste-muscu.png"
+    },
+    {
+      id: "chantier-paye", year: "2026", featured: false,
+      role: { fr: "Conseil et audit - Antoine Barthélémy EI", en: "Consulting & audit - Antoine Barthélémy EI" },
+      title: "Chantier Payé",
+      tagline: { fr: "Une offre d'audit de process pour les petites entreprises du bâtiment.", en: "A process-audit offer for small construction firms." },
+      desc: { fr: "Audit de bout en bout d'une petite entreprise du bâtiment, selon la méthode DMAIC (Lean Six Sigma) : classer les améliorations par gain, coût et effort, mettre en place celles choisies, prouver le gain. Maquette, guide gratuit, prospectus et script d'appel ; 148 entreprises contactées sur 4 canaux, délivrabilité des mails 9,9/10.", en: "An end-to-end audit of a small construction business following the DMAIC (Lean Six Sigma) method: rank improvements by gain, cost and effort, implement the ones the owner picks, and prove the gain. I designed the mock-up, a free guide, a flyer and a call script, then tested 4 outreach channels on 148 firms, reaching a 9.9/10 email deliverability score." },
+      tech: ["DMAIC", "Lean Six Sigma", "Process improvement", "Outbound prospecting"],
+      competences: ["projet", "data"],
+      demo: "https://www.facebook.com/chantierpaye", image: "assets/images/project-chantier-paye.jpg"
+    },
     {
       id: "success-story", year: "2026", featured: false,
-      role: { fr: "Média personnel", en: "Own media" },
+      role: { fr: "Média personnel - Antoine Barthélémy EI", en: "Own media - Antoine Barthélémy EI" },
       title: "Success Story",
       tagline: { fr: "Des professionnels racontent comment ils ont construit leur parcours.", en: "Professionals tell how they built their careers." },
       desc: { fr: "Série d'interviews sur YouTube (en français) : entrepreneurs, artisans et professionnels racontent leur parcours, pour les jeunes qui cherchent leur voie. Je trouve les invités, mène les interviews, monte et publie (vidéos longues et shorts). En pause pendant mon stage, reprise au printemps 2027.", en: "A YouTube interview series (in French) where entrepreneurs, craftspeople and professionals tell how they built their careers, for young people looking for their path. I find the guests, run the interviews, and handle editing and publishing (long-form videos and shorts). On pause during my internship, back in spring 2027." },

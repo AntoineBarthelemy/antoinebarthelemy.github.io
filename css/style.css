@@ -593,3 +593,12 @@ section { scroll-margin-top: 90px; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* Entreprise (Antoine Barthélémy EI) et projets d'école, ajoutés le 11/12/2026 */
+.company-block .subhead { margin-top: 36px; }
+.company-block .section-lead { margin-bottom: 28px; }
+.company-grid { grid-template-columns: repeat(4, 1fr); margin-bottom: 56px; }
+.school-grid .c-year { line-height: 1.55; }
+@media (max-width: 1100px) { .company-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 900px) { .school-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) { .company-grid, .school-grid { grid-template-columns: 1fr; } }
