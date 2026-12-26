@@ -5,7 +5,7 @@
 <meta name="claude:search" content="Guide gratuit pour les artisans du bâtiment : 5 tâches de bureau à automatiser sans rien payer et 3 modèles de mail pour relancer une facture en retard, à copier d'un clic. Page bleue et blanche avec le logo de Chantier Payé.">
 <meta name="description" content="5 tâches de bureau qu'un artisan du bâtiment peut automatiser sans rien payer, et 3 modèles de mail pour relancer une facture en retard. Gratuit, sans inscription.">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1b27);--ink:light-dark(#17222d,#e9eff5);--doux:light-dark(#4d5b69,#a9b8c6);--bleu:#1f4e79;--titre:light-dark(#1f4e79,#9cc8ef);--pale:light-dark(#e4edf5,#1a2c3d);--vif:#ffc53d}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0f1b27);--ink:light-dark(#17222d,#e9eff5);--doux:light-dark(#4d5b69,#a9b8c6);--bleu:#1f4e79;--titre:light-dark(#1f4e79,#9cc8ef);--pale:light-dark(#e4edf5,#1a2c3d);--vif:#ffc53d;--rouge:light-dark(#b00020,#ffa3a3)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,Roboto,Arial,sans-serif;overflow-x:clip}
@@ -31,6 +31,24 @@ li p{margin:0;max-width:42em}
 .pale{background:var(--pale)}
 .modele{background:var(--bg);padding:20px;border-radius:8px;margin-bottom:16px}
 .modele p{white-space:pre-line;margin:0 0 14px;max-width:44em}
+header .bouton{margin-right:16px}
+header a.discret{display:inline-block;padding:10px 0;color:#fff;font-size:16px;line-height:24px}
+header a.discret:focus-visible{outline-color:#fff}
+form{background:var(--pale);border-radius:8px;padding:20px;margin:24px 0;max-width:42em}
+.champ{margin:0 0 16px}
+.champ label{display:block;font-weight:600}
+.champ small{display:block}
+.champ input{display:block;width:100%;min-height:50px;margin-top:5px;padding:10px 12px;font:inherit;color:var(--ink);background:var(--bg);border:2px solid light-dark(#5d7488,#8ba3b9);border-radius:6px;-webkit-appearance:none;appearance:none}
+.champ input:focus{outline:3px solid var(--titre);outline-offset:1px}
+.champ input[aria-invalid=true]{border-color:var(--rouge)}
+.erreur{color:var(--rouge);font-size:16px;font-weight:600;margin:5px 0 0}
+.erreur:empty{display:none}
+form button{width:100%;min-height:52px;font-size:18px}
+form button[disabled]{opacity:.65;cursor:default}
+form .suite{margin:12px 0 0;font-size:16px}
+.etat{margin:12px 0 0;overflow-wrap:anywhere}
+.etat:empty,.etat.fini{margin:0}
+.etat:focus{outline:0}
 a{color:var(--titre)}footer p{margin:0 0 10px;max-width:46em}
 </style></head><body>
 <header>
@@ -39,6 +57,7 @@ a{color:var(--titre)}footer p{margin:0 0 10px;max-width:46em}
 <h1>5 tâches qu'un artisan du bâtiment peut automatiser sans rien payer</h1>
 <p>Moins de bureau le soir, moins de factures oubliées. Tout le guide est sur cette page : gratuit, sans inscription.</p>
 <a class="bouton" href="#modeles">Copier les 3 mails de relance</a>
+<a class="discret" href="#contact">Être recontacté</a>
 <div class="delai"><div class="bat"><span>Construction</span><span>59,5 jours</span></div><div class="tous"><span>Tous secteurs</span><span>41,7 jours</span></div>
 <small>Délai de paiement moyen des clients, en jours de chiffre d'affaires. Source : Banque de France, chiffres 2024.</small></div>
 </header>
@@ -73,18 +92,62 @@ La facture n° [numéro] de [montant] €, échue depuis le [date], n'est toujou
 Cordialement,
 [Signature]</p><button type="button">Copier ce mail</button></div>
 </section>
-<section>
+<section id="contact">
 <h2>Envie que ça se fasse tout seul&nbsp;?</h2>
 <p style="max-width:42em">Je mets en place vos relances à partir de l'export de votre logiciel, et vos données restent sur votre poste. C'est 290 €, une fois. Nous fixons ensemble le chiffre à améliorer avant de commencer : s'il n'est pas atteint 4 semaines après, vous ne payez rien.</p>
-<p><a class="bouton" href="https://m.me/chantierpaye">Écrire à Chantier Payé</a></p>
-<p>Ou par mail : <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>, ou par SMS au <a href="sms:+33675331944" style="white-space:nowrap">06 75 33 19 44</a>.</p>
+<form id="demande" action="https://docs.google.com/forms/d/e/1FAIpQLScfFwRMJFTPTYS_YoZJE47L2WXzacAjVvEWTcl7A39i85fQMg/formResponse" method="post">
+<div id="champs">
+<div class="champ"><label for="societe">Nom de l'entreprise</label>
+<input id="societe" name="entry.1381189688" type="text" required maxlength="120" autocomplete="organization" autocapitalize="words" enterkeyhint="next" aria-describedby="societe-err"><p class="erreur" id="societe-err"></p></div>
+<div class="champ"><label for="mail">Votre adresse mail</label>
+<input id="mail" name="entry.716668655" type="email" required maxlength="160" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="next" aria-describedby="mail-err"><p class="erreur" id="mail-err"></p></div>
+<div class="champ"><label for="temps">Ce qui vous prend le plus de temps</label>
+<small id="temps-aide">Quelques mots suffisent. Exemple : relancer les factures.</small>
+<input id="temps" name="entry.1521836182" type="text" required maxlength="300" autocapitalize="sentences" enterkeyhint="send" aria-describedby="temps-aide temps-err"><p class="erreur" id="temps-err"></p></div>
+<button type="submit">Être recontacté par mail</button>
+<p class="suite">Je lis votre message et je vous réponds à cette adresse mail.</p>
+</div>
+<p class="etat" id="etat" role="status" tabindex="-1"></p>
+</form>
+<p>Vous préférez écrire directement&nbsp;? Par mail : <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>, par SMS au <a href="sms:+33675331944" style="white-space:nowrap">06 75 33 19 44</a>, ou <a href="https://m.me/chantierpaye">sur Messenger</a>.</p>
 </section>
-<footer class="pale"><p><small>Cette page ne demande et n'enregistre aucune donnée. Source du délai de paiement : <a href="https://www.banque-france.fr/system/files/2025-10/BDF260_5_Delais_de_paiement.pdf">Banque de France</a>.</small></p></footer>
+<footer class="pale"><p><small>Ce que vous écrivez dans le formulaire est enregistré chez Google et sert seulement à vous répondre. Vous pouvez demander sa suppression à <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>. Source du délai de paiement : <a href="https://www.banque-france.fr/system/files/2025-10/BDF260_5_Delais_de_paiement.pdf">Banque de France</a>.</small></p></footer>
 <script>{
 document.querySelectorAll('.modele button').forEach(b=>b.addEventListener('click',async()=>{
   const p=b.parentElement.querySelector('p');
   try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copié'}
   catch{getSelection().selectAllChildren(p);b.textContent='Texte sélectionné, copiez-le'}
   setTimeout(()=>b.textContent='Copier ce mail',2500)}));
+}</script>
+<script>{
+const f=document.getElementById('demande'),etat=document.getElementById('etat'),bouton=f.querySelector('button'),libelle=bouton.textContent;
+let envoi=false;
+const champs=[
+  ['societe',v=>v?'':'Écrivez le nom de votre entreprise.'],
+  ['mail',(v,e)=>!v?'Écrivez votre adresse mail, pour recevoir ma réponse.':e.validity.valid&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?'':'Cette adresse mail n\'est pas complète. Exemple : nom@exemple.fr'],
+  ['temps',v=>v?'':'Écrivez en quelques mots ce qui vous prend le plus de temps.']
+].map(([id,regle])=>({e:document.getElementById(id),err:document.getElementById(id+'-err'),regle}));
+f.noValidate=true;
+const controle=c=>{const m=c.regle(c.e.value.trim(),c.e);c.err.textContent=m;if(m)c.e.setAttribute('aria-invalid','true');else c.e.removeAttribute('aria-invalid');return !m};
+champs.forEach(c=>c.e.addEventListener('input',()=>{if(c.e.hasAttribute('aria-invalid'))controle(c)}));
+const sms=()=>{const a=document.createElement('a');a.href='sms:+33675331944';a.textContent='06 75 33 19 44';a.style.whiteSpace='nowrap';return a};
+f.addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  if(envoi)return;
+  const faux=champs.filter(c=>!controle(c));
+  etat.replaceChildren();
+  if(faux.length){faux[0].e.focus();return}
+  const d=new URLSearchParams(champs.map(c=>[c.e.name,c.e.value.trim()]));
+  const stop=new AbortController(),minuteur=setTimeout(()=>stop.abort(),20000);
+  envoi=true;bouton.disabled=true;bouton.textContent='Envoi en cours…';
+  try{
+    await fetch(f.action,{method:'POST',mode:'no-cors',body:d,signal:stop.signal});
+    const fort=document.createElement('strong');fort.textContent='Votre demande est envoyée, merci.';
+    document.getElementById('champs').hidden=true;etat.className='etat fini';
+    etat.append(fort,document.createElement('br'),'Je vous répondrai à '+champs[1].e.value.trim()+'. Cette page ne peut pas vérifier que tout est bien arrivé : sans nouvelles de ma part, envoyez-moi un SMS au ',sms(),'.');
+    etat.focus();
+  }catch{etat.append("L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou envoyez-moi un SMS au ",sms(),'.')}
+  clearTimeout(minuteur);envoi=false;bouton.disabled=false;bouton.textContent=libelle;
+});
 }</script>
 </body></html>
