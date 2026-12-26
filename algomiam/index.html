@@ -19,6 +19,22 @@ p{margin:0 0 12px}
 .btn{display:block;background:var(--nuit);color:#fff;text-align:center;text-decoration:none;font-weight:700;font-size:19px;padding:18px 16px;border-radius:14px;margin:22px 0 10px}
 .btn:focus-visible,a:focus-visible{outline:3px solid #fff;box-shadow:0 0 0 6px var(--nuit)}
 .sous{font-size:16px;margin:0}
+.entreprise{background:var(--creme);border-left:6px solid var(--nuit);border-radius:10px;padding:11px 14px;margin:0 0 20px;font-size:15px;line-height:1.4}
+.entreprise strong{display:block;text-wrap:balance;font-size:17px;line-height:1.3;margin-bottom:3px}
+.carte{background:#fff;border-radius:16px;padding:18px 18px 20px;margin:20px 0 22px}
+.champ{margin:0 0 14px}
+.champ label{display:block;font-weight:700;font-size:17px;margin:0 0 5px}
+.champ input{display:block;width:100%;min-height:54px;font:18px/1.3 Arial,Helvetica,sans-serif;color:var(--nuit);background:#fff;border:2px solid #8A5A6B;border-radius:12px;padding:12px 14px;-webkit-appearance:none;appearance:none}
+.champ input:focus{outline:3px solid var(--rose);outline-offset:1px;border-color:var(--nuit)}
+.champ input[aria-invalid="true"]{border-color:#B00020}
+.erreur{color:#B00020;font-weight:700;font-size:16px;margin:6px 0 0}
+.erreur:empty{display:none}
+.carte .btn{width:100%;border:0;font-family:inherit;line-height:1.3;cursor:pointer;margin:18px 0 0}
+.carte .btn[disabled]{opacity:.65;cursor:default}
+.etat{margin:14px 0 0}
+.etat.fini,.etat:empty{margin:0}
+.etat:focus{outline:0}
+.btn.second{background:transparent;color:var(--nuit);border:2px solid var(--nuit);font-size:17px;padding:12px 16px;margin:10px 0 14px}
 a{color:inherit}
 .ligne{display:grid;grid-template-columns:8.2em 1fr 2.4em;gap:10px;align-items:center;margin:9px 0;font-size:16px}
 .barre{height:18px;border-radius:5px;background:#E3B9C4}
@@ -32,28 +48,79 @@ footer{border-top:1px solid #E3B9C4;margin-top:38px;padding-top:18px;font-size:1
 <body>
 <header><div class="in">
 <svg class="logo" xmlns="http://www.w3.org/2000/svg" viewBox="24 44 380 92" role="img" aria-label="Algomiam"><path d="M34 58l-20 32 20 32M114 58l20 32-20 32" transform="translate(18 0)" fill="none" stroke="#3A0A1E" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><g transform="translate(18 0)"><path d="M46 82q28 14 56 0q-4 36-28 36t-28-36z" fill="#3A0A1E"/><path d="M60 106q14-10 28 0q-6 12-14 12t-14-12z" fill="#fff"/><text x="150" y="104" font-family="Arial, Helvetica, sans-serif" font-weight="800" font-size="42" fill="#3A0A1E">Algomiam</text></g></svg>
+<p class="entreprise"><strong>Entreprise immatriculée au RCS de Reims</strong>Antoine Barthélémy EI, SIREN 133 849 828, RCS Reims. TVA non applicable, art.&nbsp;293&nbsp;B du CGI.</p>
 <h1>Votre restaurant <span style="white-space:nowrap">est-il</span> recommandé par ChatGPT ?</h1>
 <p>De plus en plus de clients demandent à une IA où manger. Je regarde si elle parle de vous, et je vous envoie le résultat gratuitement.</p>
-<a class="btn" href="mailto:antoinebarthelemy60@gmail.com?subject=Mon%20rapport%20gratuit%20Algomiam&amp;body=Bonjour%2C%0D%0A%0D%0AJe%20voudrais%20le%20rapport%20gratuit%20de%20mon%20restaurant.%0D%0A%0D%0ANom%20du%20restaurant%20%3A%20%0D%0AVille%20%3A%20%0D%0A%0D%0AMerci%20%21">Recevoir mon rapport gratuit</a>
-<p class="sous">Un mail déjà écrit s'ouvre : ajoutez le nom et la ville. Ou un SMS au <a href="sms:+33675331944">06 75 33 19 44</a>.</p>
+<form class="carte" id="demande" action="https://docs.google.com/forms/d/e/1FAIpQLSe717cTz-a9c4VbmB2HrgSWpsw8zSCWIKqBrh8EEOBPBQj2Aw/formResponse" method="post">
+<div id="champs">
+<div class="champ"><label for="resto">Nom du restaurant</label>
+<input id="resto" name="entry.925528050" type="text" required maxlength="120" autocomplete="organization" autocapitalize="words" enterkeyhint="next" aria-describedby="resto-err"><p class="erreur" id="resto-err"></p></div>
+<div class="champ"><label for="ville">Ville</label>
+<input id="ville" name="entry.192998861" type="text" required maxlength="80" autocomplete="address-level2" autocapitalize="words" enterkeyhint="next" aria-describedby="ville-err"><p class="erreur" id="ville-err"></p></div>
+<div class="champ"><label for="mail">Votre adresse mail</label>
+<input id="mail" name="entry.668127786" type="email" required maxlength="160" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" enterkeyhint="send" aria-describedby="mail-err"><p class="erreur" id="mail-err"></p></div>
+<button class="btn" type="submit">Recevoir mon rapport gratuit</button>
+</div>
+<p class="etat" id="etat" role="status" tabindex="-1"></p>
+</form>
+<p class="sous">Vous préférez votre boîte mail ? Un mail déjà écrit s'ouvre : ajoutez le nom et la ville.</p>
+<a class="btn second" href="mailto:antoinebarthelemy60@gmail.com?subject=Mon%20rapport%20gratuit%20Algomiam&amp;body=Bonjour%2C%0D%0A%0D%0AJe%20voudrais%20le%20rapport%20gratuit%20de%20mon%20restaurant.%0D%0A%0D%0ANom%20du%20restaurant%20%3A%20%0D%0AVille%20%3A%20%0D%0A%0D%0AMerci%20%21">Demander par mail</a>
+<p class="sous">Ou un SMS au <a href="sms:+33675331944">06 75 33 19 44</a>.</p>
 </div></header>
 <main>
 <h2>Ce que montre le rapport</h2>
-<p>Le nombre de fois où chaque restaurant est recommandé, sur 240 réponses. Exemple réel, noms cachés :</p>
+<p>Le nombre de fois où votre restaurant est recommandé, comparé à vos concurrents. Voici un exemple réel de ce que vous recevrez, mesuré pour un restaurant de Reims sur 240 réponses, noms cachés :</p>
 <div class="ligne"><span>Concurrent A</span><div class="barre" style="width:100%"></div><span>37</span></div>
 <div class="ligne"><span>Concurrent B</span><div class="barre" style="width:30%"></div><span>11</span></div>
 <div class="ligne"><span>Concurrent C</span><div class="barre" style="width:19%"></div><span>7</span></div>
-<div class="ligne vous"><span>Ce restaurant</span><div class="barre" style="width:3%"></div><span>1</span></div>
-<p class="note">Reims, novembre 2026. Ses clients lui donnent pourtant 4,9 sur 5.</p>
+<div class="ligne vous"><span>Votre restaurant</span><div class="barre" style="width:3%"></div><span>1</span></div>
+<p class="note">Reims, novembre 2026. Ce ne sont pas vos chiffres : « Votre restaurant » est ici celui de l'exemple. Ses clients lui donnent pourtant 4,9&nbsp;sur&nbsp;5.</p>
 <p>Vous recevez aussi 3 actions rapides à faire vous-même.</p>
 <h2>Comment je mesure</h2>
 <p>40 questions comme en posent vos clients (cuisine, occasion, quartier, budget), chacune posée 3 fois. À Reims, je les pose à ChatGPT et à Claude ; dans les autres villes, le rapport gratuit se fait avec Claude seul pour l'instant.</p>
 <h2>Et après ?</h2>
 <p>Le rapport est offert, sans engagement. Si vous voulez aller plus loin : un forfait de 3 mois à 290 €, avec le plan complet et la même mesure refaite pour comparer l'avant et l'après. Satisfait ou remboursé 30 jours. Je ne promets pas une place, je promets une mesure honnête.</p>
 <footer>
-<p>Antoine Barthélémy EI, SIREN 133 849 828, RCS Reims. TVA non applicable, art. 293 B du CGI.</p>
-<p>Votre mail sert seulement à vous répondre. Demandez sa suppression quand vous voulez, à la même adresse.</p>
+<p>Ce que vous écrivez dans le formulaire (enregistré chez Google) sert seulement à préparer votre rapport et à vous répondre. Demandez sa suppression quand vous voulez, à <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>.</p>
 </footer>
 </main>
+<script>
+(function(){
+var f=document.getElementById("demande"),etat=document.getElementById("etat"),bouton=f.querySelector("button"),envoi=false;
+var champs=[
+ ["resto",function(v){return v?"":"Écrivez le nom de votre restaurant."}],
+ ["ville",function(v){return v?"":"Écrivez la ville de votre restaurant."}],
+ ["mail",function(v,e){return !v?"Écrivez votre adresse mail, pour recevoir le rapport.":(e.validity.valid&&/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)?"":"Cette adresse mail n'est pas complète. Exemple : nom@exemple.fr")}]
+];
+f.noValidate=true;
+function controle(c){
+ var e=document.getElementById(c[0]),m=c[1](e.value.trim(),e);
+ document.getElementById(c[0]+"-err").textContent=m;
+ if(m)e.setAttribute("aria-invalid","true");else e.removeAttribute("aria-invalid");
+ return m?e:null;
+}
+champs.forEach(function(c){var e=document.getElementById(c[0]);e.addEventListener("input",function(){if(e.getAttribute("aria-invalid"))controle(c)})});
+function sms(){var a=document.createElement("a");a.href="sms:+33675331944";a.textContent="06 75 33 19 44";a.style.whiteSpace="nowrap";return a}
+function dire(){etat.textContent="";for(var i=0;i<arguments.length;i++)etat.append(arguments[i])}
+f.addEventListener("submit",function(ev){
+ ev.preventDefault();
+ if(envoi)return;
+ var faux=champs.map(controle).filter(Boolean);
+ if(faux.length){dire();faux[0].focus();return}
+ var d=new URLSearchParams();
+ champs.forEach(function(c){var e=document.getElementById(c[0]);d.set(e.name,e.value.trim())});
+ var stop=new AbortController(),minuteur=setTimeout(function(){stop.abort()},20000);
+ envoi=true;bouton.disabled=true;bouton.textContent="Envoi en cours…";dire();
+ fetch(f.action,{method:"POST",mode:"no-cors",body:d,signal:stop.signal}).then(function(){
+  var fort=document.createElement("strong");fort.textContent="Votre demande est envoyée, merci.";
+  document.getElementById("champs").hidden=true;etat.className="etat fini";
+  dire(fort,document.createElement("br"),"Je vous répondrai à "+document.getElementById("mail").value.trim()+". Cette page ne peut pas vérifier que tout est bien arrivé : sans nouvelles de ma part, envoyez-moi un SMS au ",sms(),".");
+  etat.style.overflowWrap="anywhere";etat.focus();
+ }).catch(function(){
+  dire("L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou envoyez-moi un SMS au ",sms(),".");
+ }).finally(function(){clearTimeout(minuteur);envoi=false;bouton.disabled=false;bouton.textContent="Recevoir mon rapport gratuit"});
+});
+})();
+</script>
 </body>
 </html>
