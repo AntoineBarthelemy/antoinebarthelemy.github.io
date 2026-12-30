@@ -42,6 +42,11 @@ a{color:inherit}
 .ligne.vous .barre{background:var(--rose)}
 .ligne span:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .note{font-size:15px;opacity:.85}
+.exemple{background:#fff;border-radius:10px;padding:11px 14px;font-size:16px}
+ol{margin:0 0 12px;padding-left:1.3em}
+li{margin:0 0 8px}
+h3{font-size:17px;margin:0 0 6px}
+footer a{overflow-wrap:anywhere}
 footer{border-top:1px solid #E3B9C4;margin-top:38px;padding-top:18px;font-size:15px}
 </style>
 </head>
@@ -69,19 +74,31 @@ footer{border-top:1px solid #E3B9C4;margin-top:38px;padding-top:18px;font-size:1
 </div></header>
 <main>
 <h2>Ce que montre le rapport</h2>
-<p>Le nombre de fois où votre restaurant est recommandé, comparé à vos concurrents. Voici un exemple réel de ce que vous recevrez, mesuré pour un restaurant de Reims sur 240 réponses, noms cachés :</p>
+<p>Le nombre de fois où votre restaurant est recommandé, comparé à vos concurrents.</p>
+<p class="exemple"><strong>Exemple, ce ne sont pas vos chiffres.</strong> Un vrai restaurant de Reims, noms masqués, mesuré sur 240 réponses en novembre 2026. Dans votre rapport, la dernière ligne est la vôtre.</p>
 <div class="ligne"><span>Concurrent A</span><div class="barre" style="width:100%"></div><span>37</span></div>
 <div class="ligne"><span>Concurrent B</span><div class="barre" style="width:30%"></div><span>11</span></div>
 <div class="ligne"><span>Concurrent C</span><div class="barre" style="width:19%"></div><span>7</span></div>
 <div class="ligne vous"><span>Votre restaurant</span><div class="barre" style="width:3%"></div><span>1</span></div>
-<p class="note">Reims, novembre 2026. Ce ne sont pas vos chiffres : « Votre restaurant » est ici celui de l'exemple. Ses clients lui donnent pourtant 4,9&nbsp;sur&nbsp;5.</p>
-<p>Vous recevez aussi 3 actions rapides à faire vous-même.</p>
+<p class="note">Les clients de ce restaurant lui donnent pourtant 4,9&nbsp;sur&nbsp;5.</p>
+<h2>Vos 3 actions rapides</h2>
+<p>Le rapport vous donne aussi 3 actions à faire vous-même, écrites pour votre restaurant. Le plus souvent :</p>
+<ol>
+<li><strong>Votre fiche Google :</strong> la bonne catégorie, des horaires justes, la carte et les prix en texte.</li>
+<li><strong>Votre site :</strong> une phrase claire avec les mots de vos clients (cuisine, quartier, menu du midi).</li>
+<li><strong>Vos avis récents :</strong> y répondre en reprenant naturellement ces mots.</li>
+</ol>
 <h2>Comment je mesure</h2>
 <p>40 questions comme en posent vos clients (cuisine, occasion, quartier, budget), chacune posée 3 fois. À Reims, je les pose à ChatGPT et à Claude ; dans les autres villes, le rapport gratuit se fait avec Claude seul pour l'instant.</p>
 <h2>Et après ?</h2>
 <p>Le rapport est offert, sans engagement. Si vous voulez aller plus loin : un forfait de 3 mois à 290 €, avec le plan complet et la même mesure refaite pour comparer l'avant et l'après. Satisfait ou remboursé 30 jours. Je ne promets pas une place, je promets une mesure honnête.</p>
 <footer>
-<p>Ce que vous écrivez dans le formulaire (enregistré chez Google) sert seulement à préparer votre rapport et à vous répondre. Demandez sa suppression quand vous voulez, à <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>.</p>
+<h3>Mentions légales</h3>
+<p>Site édité par Antoine Barthélémy EI, entrepreneur individuel, <span id="adresse">2 chemin Thomas, 51500 Taissy</span>. Mail : <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>. Téléphone : 06 75 33 19 44. SIREN 133 849 828, RCS Reims. TVA non applicable, art.&nbsp;293&nbsp;B du CGI. Directeur de la publication : Antoine Barthélémy.</p>
+<p>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis, <a href="https://support.github.com">support.github.com</a>.</p>
+<h3>Vos données</h3>
+<p>Le nom du restaurant, la ville et votre adresse mail servent seulement à préparer votre rapport et à vous répondre, à votre demande. Les trois champs sont nécessaires pour cela. Ils sont lus par Antoine Barthélémy et enregistrés dans un formulaire Google, qui peut les traiter hors de l'Union européenne. Ils sont supprimés un an après notre dernier échange, ou dès que vous le demandez. Pour les consulter, les corriger, les effacer ou vous opposer à leur usage : <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</p>
+<p id="mesure">Mesure d'audience anonyme et sans cookie avec GoatCounter : visites de la page et demandes envoyées, jamais ce que vous écrivez.</p>
 </footer>
 </main>
 <script>
@@ -113,7 +130,7 @@ f.addEventListener("submit",function(ev){
  envoi=true;bouton.disabled=true;bouton.textContent="Envoi en cours…";dire();
  fetch(f.action,{method:"POST",mode:"no-cors",body:d,signal:stop.signal}).then(function(){
   var fort=document.createElement("strong");fort.textContent="Votre demande est envoyée, merci.";
-  document.getElementById("champs").hidden=true;etat.className="etat fini";
+  document.getElementById("champs").hidden=true;try{window.goatcounter.count({path:"algomiam-demande-envoyee",title:"demande envoyée",event:true})}catch(e){}etat.className="etat fini";
   dire(fort,document.createElement("br"),"Je vous répondrai à "+document.getElementById("mail").value.trim()+". Cette page ne peut pas vérifier que tout est bien arrivé : sans nouvelles de ma part, envoyez-moi un SMS au ",sms(),".");
   etat.style.overflowWrap="anywhere";etat.focus();
  }).catch(function(){
@@ -122,5 +139,6 @@ f.addEventListener("submit",function(ev){
 });
 })();
 </script>
+<script data-goatcounter="https://algomiam.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
