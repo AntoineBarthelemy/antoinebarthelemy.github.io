@@ -94,7 +94,7 @@ Cordialement,
 </section>
 <section id="contact">
 <h2>Envie que ça se fasse tout seul&nbsp;?</h2>
-<p style="max-width:42em">Je mets en place vos relances à partir de l'export de votre logiciel, et vos données restent sur votre poste. C'est 290 €, une fois. Nous fixons ensemble le chiffre à améliorer avant de commencer : s'il n'est pas atteint 4 semaines après, vous ne payez rien.</p>
+<p style="max-width:42em">Je mets en place vos relances à partir de l'export de votre logiciel, et vos données restent sur votre poste. C'est 290 €, une fois. Avant de commencer, nous écrivons ensemble le résultat visé, par exemple faire baisser le montant de vos factures en retard. S'il n'est pas atteint 4 semaines après, vous ne payez rien.</p>
 <form id="demande" action="https://docs.google.com/forms/d/e/1FAIpQLScfFwRMJFTPTYS_YoZJE47L2WXzacAjVvEWTcl7A39i85fQMg/formResponse" method="post">
 <div id="champs">
 <div class="champ"><label for="societe">Nom de l'entreprise</label>
@@ -111,12 +111,20 @@ Cordialement,
 </form>
 <p>Vous préférez écrire directement&nbsp;? Par mail : <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>, par SMS au <a href="sms:+33675331944" style="white-space:nowrap">06 75 33 19 44</a>, ou <a href="https://m.me/chantierpaye">sur Messenger</a>.</p>
 </section>
-<footer class="pale"><p><small>Ce que vous écrivez dans le formulaire est enregistré chez Google et sert seulement à vous répondre. Vous pouvez demander sa suppression à <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>. Source du délai de paiement : <a href="https://www.banque-france.fr/system/files/2025-10/BDF260_5_Delais_de_paiement.pdf">Banque de France</a>.</small></p></footer>
+<footer class="pale"><h3>Mentions légales</h3>
+<p><small>Site édité par Antoine Barthélémy EI, entrepreneur individuel, <span id="adresse">2 chemin Thomas, 51500 Taissy</span>. Mail : <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>. Téléphone : 06 75 33 19 44. SIREN 133 849 828, RCS Reims. TVA non applicable, art.&nbsp;293&nbsp;B du CGI. Directeur de la publication : Antoine Barthélémy.</small></p>
+<p><small>Hébergeur : GitHub, Inc., 88 Colin P. Kelly Jr. St., San Francisco, CA 94107, États-Unis, <a href="https://support.github.com">support.github.com</a>.</small></p>
+<h3>Vos données</h3>
+<p><small>Le nom de l'entreprise, votre adresse mail et votre message servent seulement à vous répondre, à votre demande. Les trois champs sont nécessaires pour cela. Ils sont lus par Antoine Barthélémy et enregistrés dans un formulaire Google, qui peut les traiter hors de l'Union européenne. Ils sont supprimés un an après notre dernier échange, ou dès que vous le demandez. Pour les consulter, les corriger, les effacer ou vous opposer à leur usage : <a href="mailto:antoinebarthelemy60@gmail.com">antoinebarthelemy60@gmail.com</a>. Vous pouvez aussi adresser une réclamation à la CNIL (<a href="https://www.cnil.fr">cnil.fr</a>).</small></p>
+<p id="mesure"><small>Mesure d'audience anonyme et sans cookie avec GoatCounter : visites de la page, mails copiés et demandes envoyées, jamais ce que vous écrivez.</small></p>
+<p><small>Source du délai de paiement : <a href="https://www.banque-france.fr/system/files/2025-10/BDF260_5_Delais_de_paiement.pdf">Banque de France</a>.</small></p></footer>
+<script>function compte(nom){try{window.goatcounter?.count?.({path:'chantier-paye-'+nom,title:nom,event:true})}catch{}}</script>
 <script>{
 document.querySelectorAll('.modele button').forEach(b=>b.addEventListener('click',async()=>{
   const p=b.parentElement.querySelector('p');
   try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copié'}
   catch{getSelection().selectAllChildren(p);b.textContent='Texte sélectionné, copiez-le'}
+  compte('mail-copie');
   setTimeout(()=>b.textContent='Copier ce mail',2500)}));
 }</script>
 <script>{
@@ -143,11 +151,12 @@ f.addEventListener('submit',async ev=>{
   try{
     await fetch(f.action,{method:'POST',mode:'no-cors',body:d,signal:stop.signal});
     const fort=document.createElement('strong');fort.textContent='Votre demande est envoyée, merci.';
-    document.getElementById('champs').hidden=true;etat.className='etat fini';
+    document.getElementById('champs').hidden=true;compte('demande-envoyee');etat.className='etat fini';
     etat.append(fort,document.createElement('br'),'Je vous répondrai à '+champs[1].e.value.trim()+'. Cette page ne peut pas vérifier que tout est bien arrivé : sans nouvelles de ma part, envoyez-moi un SMS au ',sms(),'.');
     etat.focus();
   }catch{etat.append("L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez, ou envoyez-moi un SMS au ",sms(),'.')}
   clearTimeout(minuteur);envoi=false;bouton.disabled=false;bouton.textContent=libelle;
 });
 }</script>
+<script data-goatcounter="https://chantierpaye.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body></html>
